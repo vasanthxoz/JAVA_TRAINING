@@ -1,28 +1,70 @@
-class Calculator{
-    int add(int a, int b){
-        return a+b;
+class Payment {
+    double amount;
+
+    Payment(double amount) {
+        this.amount = amount;
     }
-    int add (int a, int b, int c){
-        return a+b+c;
-    }
-    double add(double a, double b){
-        return a+b;
-    }
-    double add(int a,double b){
-        return a+b;
-    }
-    double add(double b, int a){
-        return b+a;
+
+    void processPayment() {
+        System.out.println("Processing Payment");
     }
 }
+
+class UPIPayment extends Payment {
+    UPIPayment(double amount) {
+        super(amount);
+    }
+
+    @Override
+    void processPayment() {
+        System.out.println("UPI Payment");
+        System.out.println("Amount: " + amount);
+        System.out.println("Payment completed using UPI");
+    }
+}
+
+class CreditCardPayment extends Payment {
+    CreditCardPayment(double amount) {
+        super(amount);
+    }
+
+    @Override
+    void processPayment() {
+        System.out.println("Credit Card Payment");
+        System.out.println("Amount: " + amount);
+        System.out.println("Payment completed using Credit Card");
+    }
+}
+
+class CashPayment extends Payment {
+    CashPayment(double amount) {
+        super(amount);
+    }
+
+    @Override
+    void processPayment() {
+        System.out.println("Cash Payment");
+        System.out.println("Amount: " + amount);
+        System.out.println("Payment completed using Cash");
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
-        Calculator c1 = new Calculator();
-        System.out.println(c1.add(10,20));
-        System.out.println(c1.add(10,20,30));
-        System.out.println(c1.add(12.5,30.5));
-        System.out.println(c1.add(12,30.5));
-        System.out.println(c1.add(30.5,12));
+        Payment p1 = new UPIPayment(1500);
+        Payment p2 = new CreditCardPayment(2500);
+        Payment p3 = new CashPayment(500);
 
+        p1.processPayment();
+        System.out.println();
+
+        p2.processPayment();
+        System.out.println();
+
+        p3.processPayment();
     }
 }
+
+
+
+
